@@ -1,0 +1,18 @@
+name: enterprise-ip-interview
+version: 1.0.0
+description: "灵町企业IP访谈策划师——根据嘉宾信息生成以人为核心、软带企业的访谈提纲"
+category: content-creation
+author: 灵町
+brand: 灵町
+license: CC-BY-NC-4.0
+tags:
+  - 访谈
+  - 企业IP
+  - 内容策划
+  - 灵町
+triggers:
+  - 生成访谈提纲
+  - 企业IP访谈
+  - 高管访谈策划
+  - 访谈提纲设计
+  - IP访谈

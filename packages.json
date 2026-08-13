@@ -1,0 +1,22 @@
+{
+  "updated_at": "2026-08-13T19:23:14",
+  "repository": "lingding-agents",
+  "packages": [
+    {
+      "name": "enterprise-100-questions",
+      "version": "1.0.0",
+      "description": "灵町100问选题智能体——从真实客户搜索问题生成100条精准IP短视频选题",
+      "zip": "enterprise-100-questions-v1.0.0.zip",
+      "tag": "enterprise-100-questions-v1.0.0",
+      "download_url": "https://github.com/honze05/lingding-agents/releases/download/enterprise-100-questions-v1.0.0/enterprise-100-questions-v1.0.0.zip"
+    },
+    {
+      "name": "enterprise-ip-interview",
+      "version": "1.0.0",
+      "description": "灵町企业IP访谈策划师——根据嘉宾信息生成以人为核心、软带企业的访谈提纲",
+      "zip": "enterprise-ip-interview-v1.0.0.zip",
+      "tag": "enterprise-ip-interview-v1.0.0",
+      "download_url": "https://github.com/honze05/lingding-agents/releases/download/enterprise-ip-interview-v1.0.0/enterprise-ip-interview-v1.0.0.zip"
+    }
+  ]
+}

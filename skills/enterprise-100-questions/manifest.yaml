@@ -1,0 +1,25 @@
+name: enterprise-100-questions
+version: 1.0.0
+description: "灵町100问选题智能体——从真实客户搜索问题生成100条精准IP短视频选题"
+category: content-creation
+author: 灵町
+brand: 灵町
+license: CC-BY-NC-4.0
+tags:
+  - 选题
+  - 短视频
+  - 企业IP
+  - 灵町
+  - 内容策划
+triggers:
+  - 生成选题
+  - 视频选题
+  - 选题文案
+  - 100问
+  - 短视频选题
+  - 企业选题策划
+  - 选题库
+  - 做视频选题
+  - 选题规划
+  - 选题表格
+  - 选题采集

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:image" content="../assets/logo.png">
+<meta property="og:title" content="灵町100问选题智能体 · 使用说明书">
+<meta property="og:description" content="从客户真实问题生成100条精准IP短视频选题">
+<link rel="icon" href="../assets/logo.png" type="image/png">
+<title>灵町100问选题智能体 · 使用说明书</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans SC",-apple-system,"PingFang SC",sans-serif;background:#0a0a0a;color:#e8e6e3;line-height:1.7;-webkit-font-smoothing:antialiased}
+.navbar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;gap:10px;padding:10px 24px;background:rgba(10,10,10,0.92);backdrop-filter:blur(12px);border-bottom:1px solid #1a1a1a}
+.navbar img{width:28px;height:28px;border-radius:6px}
+.navbar .nav-brand{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:600;color:#f5f0e8;letter-spacing:0.02em}
+.navbar .nav-links{margin-left:auto;display:flex;gap:20px}
+.navbar .nav-links a{color:#888;font-size:12px;text-decoration:none;transition:color 0.2s;letter-spacing:0.05em}
+.navbar .nav-links a:hover{color:#c9a96e}
+.hero{padding:140px 32px 80px;text-align:center;background:linear-gradient(180deg,#141414 0%,#0a0a0a 100%);border-bottom:1px solid #222;position:relative;overflow:hidden}
+.hero .hero-logo{width:140px;height:140px;border-radius:20px;margin-bottom:32px}
+.hero .tagline{font-size:12px;text-transform:uppercase;letter-spacing:0.3em;color:#c9a96e;margin-bottom:20px}
+.hero h1{font-family:"Noto Serif SC",serif;font-size:56px;font-weight:700;letter-spacing:-0.03em;color:#f5f0e8;margin-bottom:16px}
+.hero .hero-sub{font-size:18px;color:#888;font-weight:300;margin-bottom:32px}
+.hero .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:8px;background:#141414;border:1px solid #c9a96e44}
+.hero .hero-badge img{width:20px;height:20px;border-radius:4px}
+.hero .hero-badge span{font-size:13px;color:#c9a96e;letter-spacing:0.05em}
+.hero .divider{width:60px;height:2px;background:#c9a96e;margin:36px auto 0}
+.hero .cta-group{margin-top:36px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.hero .cta{display:inline-block;padding:12px 32px;border-radius:8px;font-size:14px;font-weight:500;text-decoration:none;letter-spacing:0.05em;transition:all 0.3s}
+.hero .cta-primary{background:#c9a96e;color:#0a0a0a}
+.hero .cta-primary:hover{background:#d4b87e;transform:translateY(-2px)}
+.hero .cta-secondary{background:transparent;color:#c9a96e;border:1px solid #c9a96e44}
+.hero .cta-secondary:hover{border-color:#c9a96e;background:#141414}
+.watermark-section{position:relative}
+.watermark-section::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:400px;height:400px;background:url('../assets/logo.png') center/contain no-repeat;opacity:0.03;pointer-events:none;z-index:0}
+.watermark-section>*{position:relative;z-index:1}
+.container{max-width:860px;margin:0 auto;padding:0 40px 100px}
+.section{padding:64px 0;border-bottom:1px solid #1a1a1a}
+.section:last-child{border-bottom:none}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:36px}
+.section-header img{width:28px;height:28px;border-radius:6px;flex-shrink:0}
+.section-header h2{font-family:"Noto Serif SC",serif;font-size:28px;font-weight:600;color:#f5f0e8;letter-spacing:-0.02em}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#141414;border:1px solid #1a1a1a;border-radius:12px;padding:28px;position:relative;transition:all 0.3s}
+.card:hover{border-color:#c9a96e33;background:#161616}
+.card-logo{position:absolute;top:12px;right:12px;width:16px;height:16px;border-radius:4px;opacity:0.4}
+.card h3{font-family:"Noto Serif SC",serif;font-size:17px;font-weight:600;color:#f5f0e8;margin-bottom:8px}
+.card p{font-size:13px;color:#999;line-height:1.6}
+.step-card{background:#141414;border:1px solid #1a1a1a;border-radius:12px;padding:28px;margin-bottom:16px;display:flex;gap:20px;position:relative;transition:all 0.3s}
+.step-card:hover{border-color:#c9a96e33}
+.step-card .step-logo{position:absolute;top:12px;right:12px;width:16px;height:16px;border-radius:4px;opacity:0.3}
+.step-card .step-num{font-family:"Noto Serif SC",serif;font-size:24px;font-weight:700;color:#c9a96e;flex-shrink:0;width:40px}
+.step-card .step-body h4{font-size:15px;font-weight:600;color:#f5f0e8;margin-bottom:6px}
+.step-card .step-body p{font-size:13px;color:#999;line-height:1.6}
+.step-card .step-body code{display:block;background:#0a0a0a;border:1px solid #1a1a1a;border-radius:6px;padding:12px 16px;font-family:"SF Mono","Fira Code",monospace;font-size:12px;color:#c9a96e;margin-top:10px;overflow-x:auto;white-space:pre}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:12px 16px;background:#141414;color:#c9a96e;font-weight:600;border-bottom:1px solid #222;font-size:12px;letter-spacing:0.05em}
+td{padding:12px 16px;border-bottom:1px solid #1a1a1a;color:#999}
+td:first-child{color:#e8e6e3;font-weight:500}
+.faq-item{padding:20px 0;border-bottom:1px solid #1a1a1a}
+.faq-item:last-child{border-bottom:none}
+.faq-item h4{font-size:14px;font-weight:600;color:#f5f0e8;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.faq-item h4::before{content:"Q";font-family:"Noto Serif SC",serif;color:#c9a96e;font-size:16px;font-weight:700}
+.faq-item p{font-size:13px;color:#999;padding-left:22px}
+.faq-item p::before{content:"A ";color:#555;font-weight:600}
+.changelog-item{padding:16px 0;border-bottom:1px solid #1a1a1a;display:flex;gap:16px}
+.changelog-item:last-child{border-bottom:none}
+.changelog-item .cl-version{font-family:"Noto Serif SC",serif;font-size:16px;font-weight:600;color:#c9a96e;flex-shrink:0;width:100px}
+.changelog-item .cl-body{font-size:13px;color:#999}
+.changelog-item .cl-body strong{color:#e8e6e3;font-weight:500}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:center;padding:20px 0}
+.flow-step{background:#141414;border:1px solid #222;border-radius:8px;padding:14px 20px;text-align:center;font-size:13px;color:#e8e6e3;position:relative}
+.flow-step .flow-icon{width:20px;height:20px;border-radius:4px;margin:0 auto 8px;display:block}
+.flow-arrow{color:#c9a96e;font-size:18px;font-weight:300}
+.intent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px}
+.intent-card{background:#141414;border:1px solid #1a1a1a;border-radius:8px;padding:16px;position:relative}
+.intent-card .intent-logo{position:absolute;top:8px;right:8px;width:12px;height:12px;border-radius:3px;opacity:0.2}
+.intent-card h4{font-size:13px;font-weight:600;color:#c9a96e;margin-bottom:4px}
+.intent-card p{font-size:11px;color:#888}
+.intent-section-label{font-size:11px;text-transform:uppercase;letter-spacing:0.15em;color:#555;margin:24px 0 8px}
+.back-top{position:fixed;bottom:32px;right:32px;width:48px;height:48px;border-radius:12px;background:#141414;border:1px solid #222;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:all 0.3s;z-index:99;overflow:hidden}
+.back-top.visible{opacity:1}
+.back-top:hover{border-color:#c9a96e;background:#161616}
+.back-top img{width:28px;height:28px;border-radius:6px}
+.footer{text-align:center;padding:80px 32px 40px;border-top:1px solid #222;background:linear-gradient(180deg,#0a0a0a 0%,#141414 100%)}
+.footer .footer-logo{width:100px;height:100px;border-radius:16px;margin-bottom:24px}
+.footer .footer-brand{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:600;color:#f5f0e8;margin-bottom:8px}
+.footer .footer-copy{font-size:12px;color:#555;letter-spacing:0.05em}
+.footer .footer-note{font-size:11px;color:#333;margin-top:8px}
+@media print{.navbar,.back-top,.hero .cta-group{display:none}.hero{padding:200px 32px 120px;page-break-after:always}.hero .hero-logo{width:200px;height:200px}body{background:#fff;color:#000}.section,.card,.step-card,.intent-card{background:#fff !important;border-color:#ccc !important}th{background:#f5f5f5}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <img src="../assets/logo.png" alt="灵町">
+  <span class="nav-brand">灵町 · 100问选题智能体</span>
+  <div class="nav-links">
+    <a href="#intro">简介</a>
+    <a href="#features">功能</a>
+    <a href="#install">安装</a>
+    <a href="#tutorial">教程</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <img class="hero-logo" src="../assets/logo.png" alt="灵町">
+  <div class="tagline">IP Video Content Strategy</div>
+  <h1>灵町100问选题智能体</h1>
+  <p class="hero-sub">从客户真实问题生成100条精准IP短视频选题</p>
+  <div class="hero-badge">
+    <img src="../assets/logo.png" alt="灵町">
+    <span>灵町出品 · v1.0.0</span>
+  </div>
+  <div class="divider"></div>
+  <div class="cta-group">
+    <a class="cta cta-primary" href="#install">立即安装</a>
+    <a class="cta cta-secondary" href="#tutorial">查看教程</a>
+  </div>
+</section>
+
+<div class="container">
+
+  <section class="section watermark-section" id="intro">
+    <div class="section-header">
+      <img src="../assets/logo.png" alt="灵町">
+      <h2>产品简介</h2>
+    </div>
+    <p style="font-size:15px;color:#999;margin-bottom:24px;line-height:1.8">灵町100问选题智能体帮企业IP快速生成100条精准短视频选题。通过 <strong style="color:#c9a96e">Web搜索采集 + AI分类分层</strong>，输出可直接用于短视频拍摄的选题库。每条选题都带钩子、目标人群和真实来源链接，拿过来就能拍。</p>
+    <div class="card-grid">
+      <div class="card">
+        <img class="card-logo" src="../assets/logo.png" alt="灵町">
+        <h3>解决什么问题</h3>
+        <p>做IP最痛苦的不是拍，是想选题。靠灵感想选题不可持续、不精准。用户不会搜"讲讲你的故事"，但会搜"XX怎么选""XX靠谱吗"。把这些真实问题转成选题，就是最高效的内容策略。</p>
+      </div>
+      <div class="card">
+        <img class="card-logo" src="../assets/logo.png" alt="灵町">
+        <h3>适合谁用</h3>
+        <p>有IP打造需求的企业创始人/高管、需要持续输出短视频内容的运营者、希望精准触达目标客户的营销人员。</p>
+      </div>
+      <div class="card">
+        <img class="card-logo" src="../assets/logo.png" alt="灵町">
+        <h3>核心能力</h3>
+        <p>10轮+Web搜索采集真实问题 + 17类用户意图分类 + 两层IP框架（创始人/销售）映射 + 暗色杂志风HTML导出 + 每条选题含真实来源链接。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="section-header">
+      <img src="../assets/logo.png" alt="灵町">
+      <h2>能做什么</h2>
+    </div>
+    <div class="flow">
+      <div class="flow-step">
+        <img class="flow-icon" src="../assets/logo.png" alt="灵町">
+        行业信息采集<br><small style="color:#888">6项关键信息</small>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <img class="flow-icon" src="../assets/logo.png" alt="灵町">
+        Web搜索采集<br><small style="color:#888">10轮+多关键词</small>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <img class="flow-icon" src="../assets/logo.png" alt="灵町">
+        同行视频采集<br><small style="color:#888">可选加分项</small>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <img class="flow-icon" src="../assets/logo.png" alt="灵町">
+        清洗去重<br><small style="color:#888">保留100条</small>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <img class="flow-icon" src="../assets/logo.png" alt="灵町">
+        17类意图分类<br><small style="color:#888">全覆盖</small>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <img class="flow-icon" src="../assets/logo.png" alt="灵町">
+        IP层级映射<br><small style="color:#888">创始人/销售</small>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <img class="flow-icon" src="../assets/logo.png" alt="灵町">
+        生成100条选题<br><small style="color:#888">HTML导出</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install">
+    <div class="section-header">
+      <img src="../assets/logo.png" alt="灵町">
+      <h2>安装指南</h2>
+    </div>
+    <div class="step-card">
+      <img class="step-logo" src="../assets/logo.png" alt="灵町">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <h4>方式一：Skill 安装</h4>
+        <p>将整个文件夹复制到 WorkBuddy 技能目录。</p>
+        <code>cp -r 灵町100问选题智能体_v1.0.0 ~/.workbuddy/skills/enterprise-100-questions/</code>
+        <p style="margin-top:8px">确保 references/ 下的 intent_tags.json 和 ip_mapping.json 完整。重启 WorkBuddy 或刷新技能列表，在对话框输入「生成选题」即可触发。</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <img class="step-logo" src="../assets/logo.png" alt="灵町">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <h4>方式二：企业后台分发</h4>
+        <p>将 SKILL.md + manifest.yaml + references/ 打包上传到 WorkBuddy 企业管理后台 → AI资源管理 → Skill管理，配置分类和下发策略，团队成员即可在客户端直接使用。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tutorial">
+    <div class="section-header">
+      <img src="../assets/logo.png" alt="灵町">
+      <h2>使用教程</h2>
+    </div>
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <h4>提供行业信息</h4>
+        <p>系统会主动询问6项信息：行业类型（B2B/B2C）、具体行业、主营产品、客户画像、IP角色（创始人/销售）、平台偏好。优先一次性提供，不完整的信息系统会逐个追问。</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <h4>自动搜索采集</h4>
+        <p>系统使用 WebSearch 进行10轮以上搜索，搜索词覆盖「行业+避坑」「行业+怎么选」「行业+多少钱」等12种模式。每轮搜索提取用户真实问题，记录来源URL。目标：收集至少80条候选问题。</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <h4>分类与映射</h4>
+        <p>系统读取 intent_tags.json 将问题分入17类意图，读取 ip_mapping.json 将问题映射到创始人IP或销售IP层级。创始人IP占比30-35%，销售IP占比65-70%。</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">04</div>
+      <div class="step-body">
+        <h4>生成与导出</h4>
+        <p>系统生成100条选题（含选题标题、意图类别、IP层级、目标人群、开头钩子、来源链接），导出为暗色杂志风HTML文件，可直接打开浏览。每条选题底部有"生成文案"按钮，可一键转口播文案。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <img src="../assets/logo.png" alt="灵町">
+      <h2>17类用户意图</h2>
+    </div>
+    <div class="intent-section-label">通用（B2B + B2C）</div>
+    <div class="intent-grid">
+      <div class="intent-card"><img class="intent-logo" src="../assets/logo.png" alt=""><h4>价格疑虑</h4><p>多少钱/性价比/贵不贵</p></div>
+      <div class="intent-card"><img class="intent-logo" src="../assets/logo.png" alt=""><h4>质量验证</h4><p>品质/效果/能用多久</p></div>
+      <div class="intent-card"><img class="intent-logo" src="../assets/logo.png" alt=""><h4>避坑指南</h4><p>骗局/套路/注意事项</p></div>
+      <div class="intent-card"><img class="intent-logo" src="../assets/logo.png" alt=""><h4>品牌信任</h4><p>口碑/资质/正规性</p></div>
+      <div class="intent-card"><img class="intent-logo" src="../assets/logo.png" alt=""><h4>行业趋势</h4><p>前景/发展/市场变化</p></div>
+      <div class="intent-card"><img class="intent-logo" src="../assets/logo.png" alt=""><h4>售后保障</h4><p>保修/退换/服务</p></div>
+    </div>
+    <div class="intent-section-label">B2B 专属</div>
+    <div class="intent-grid">
+      <div class="intent-card"><img class="intent-logo" src="../assets/logo.png" alt=""><h4>交期时效</h4><p>货期/交付/加急</p></div>
+      <div class="intent-card"><img class="intent-logo" src="../assets/logo.png" alt=""><h4>渠道信任</h4><p>代理/分销/授权</p></div>
+      <div class="intent-card"><img class="intent-logo" src="../assets/logo.png" alt=""><h4>适配匹配</h4><p>选型/参数/配置</p></div>
+      <div class="intent-card"><img class="intent-logo" src="../assets/logo.png" alt=""><h4>经营能力</h4><p>产能/规模/案例</p></div>
+    </div>
+    <div class="intent-section-label">B2C 专属</div>
+    <div class="intent-grid">
+      <div class="intent-card"><img class="intent-logo" src="../assets/logo.png" alt=""><h4>使用体验</h4><p>怎么用/好用吗</p></div>
+      <div class="intent-card"><img class="intent-logo" src="../assets/logo.png" alt=""><h4>对比测评</h4><p>哪个好/区别</p></div>
+      <div class="intent-card"><img class="intent-logo" src="../assets/logo.png" alt=""><h4>新手入门</h4><p>小白/第一次/教程</p></div>
+      <div class="intent-card"><img class="intent-logo" src="../assets/logo.png" alt=""><h4>消费决策</h4><p>要不要买/值不值</p></div>
+      <div class="intent-card"><img class="intent-logo" src="../assets/logo.png" alt=""><h4>口碑评价</h4><p>真实评价/反馈</p></div>
+      <div class="intent-card"><img class="intent-logo" src="../assets/logo.png" alt=""><h4>场景适配</h4><p>适合什么场景</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <img src="../assets/logo.png" alt="灵町">
+      <h2>文件说明</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>文件/目录</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td>SKILL.md</td><td>WorkBuddy 技能定义（核心系统提示词）</td></tr>
+          <tr><td>manifest.yaml</td><td>技能元数据（名称/版本/触发词）</td></tr>
+          <tr><td>references/intent_tags.json</td><td>17类用户意图标签定义</td></tr>
+          <tr><td>references/ip_mapping.json</td><td>两层IP框架与意图映射规则</td></tr>
+          <tr><td>references/methodology.md</td><td>方法论手册</td></tr>
+          <tr><td>references/template.html</td><td>选题 HTML 输出模板（暗色杂志风）</td></tr>
+          <tr><td>docs/使用说明书.html</td><td>本文件（暗色杂志风使用说明书）</td></tr>
+          <tr><td>docs/快速开始.md</td><td>5 分钟上手指南</td></tr>
+          <tr><td>assets/logo.png</td><td>灵町品牌 logo</td></tr>
+          <tr><td>CHANGELOG.md</td><td>版本更新日志</td></tr>
+          <tr><td>LICENSE.md</td><td>使用许可声明</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="section-header">
+      <img src="../assets/logo.png" alt="灵町">
+      <h2>常见问题</h2>
+    </div>
+    <div class="faq-item">
+      <h4>搜索采集不到足够的问题怎么办？</h4>
+      <p>系统会自动增加搜索轮次、扩大搜索词范围。用户也可以提供同行对标关键词帮助精准搜索。</p>
+    </div>
+    <div class="faq-item">
+      <h4>选题重复率高怎么办？</h4>
+      <p>系统在清洗阶段自动去重，语义相同的问题只保留一条。若Web问题与视频话题重复，优先保留有爆款数据背书的视频版本。</p>
+    </div>
+    <div class="faq-item">
+      <h4>不会选IP角色怎么办？</h4>
+      <p>创始人IP讲行业趋势和经营理念（占30-35%），销售IP讲产品、避坑、性价比（占65-70%）。根据你的内容目的选择即可。</p>
+    </div>
+    <div class="faq-item">
+      <h4>选题来源链接可靠吗？</h4>
+      <p>每条选题都标注真实来源（平台名 + 可点击URL）。来源依赖Web搜索结果，可能存在时效性差异，建议自行核实。</p>
+    </div>
+    <div class="faq-item">
+      <h4>生成100条选题需要多久？</h4>
+      <p>取决于Web搜索轮次和同行视频采集情况，通常10轮搜索约需3-5分钟。如果开启agent-browser采集抖音视频，时间会延长。</p>
+    </div>
+    <div class="faq-item">
+      <h4>能做B2B行业的选题吗？</h4>
+      <p>可以。17类意图中包含4类B2B专属意图（交期时效、渠道信任、适配匹配、经营能力），覆盖B2B客户的核心决策点。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <img src="../assets/logo.png" alt="灵町">
+      <h2>更新日志</h2>
+    </div>
+    <div class="changelog-item">
+      <div class="cl-version">v1.0.0</div>
+      <div class="cl-body">
+        <strong>2026-08-06</strong><br>
+        品牌化包装：灵町 logo、统一视觉风格；暗色杂志风 HTML 使用说明书；快速开始指南；LICENSE 版权声明；从扣子平台格式转换为 WorkBuddy Skill 格式；SKILL.md 增加 YAML frontmatter 和首次触达引导；新增 WebSearch 多轮搜索规范和 agent-browser 可选采集方案
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <img class="footer-logo" src="../assets/logo.png" alt="灵町">
+  <div class="footer-brand">灵町</div>
+  <div class="footer-copy">© 2026 灵町. 保留所有权利。</div>
+  <div class="footer-note">本智能体生成的选题仅供参考，选题来源依赖Web搜索结果，可能存在时效性差异。</div>
+</footer>
+
+<div class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <img src="../assets/logo.png" alt="返回顶部">
+</div>
+
+<script>
+window.addEventListener('scroll',function(){
+  var bt=document.getElementById('backTop');
+  if(window.scrollY>400){bt.classList.add('visible')}
+  else{bt.classList.remove('visible')}
+});
+</script>
+</body>
+</html>

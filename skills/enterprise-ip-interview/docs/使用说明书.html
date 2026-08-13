@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:image" content="../assets/logo.png">
+<meta property="og:title" content="灵町IP访谈策划师 · 使用说明书">
+<meta property="og:description" content="企业个人IP访谈提纲智能生成系统">
+<link rel="icon" href="../assets/logo.png" type="image/png">
+<title>灵町IP访谈策划师 · 使用说明书</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans SC",-apple-system,"PingFang SC",sans-serif;background:#0a0a0a;color:#e8e6e3;line-height:1.7;-webkit-font-smoothing:antialiased}
+
+/* Fixed Navbar */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;gap:10px;padding:10px 24px;background:rgba(10,10,10,0.92);backdrop-filter:blur(12px);border-bottom:1px solid #1a1a1a}
+.navbar img{width:28px;height:28px;border-radius:6px}
+.navbar .nav-brand{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:600;color:#f5f0e8;letter-spacing:0.02em}
+.navbar .nav-links{margin-left:auto;display:flex;gap:20px}
+.navbar .nav-links a{color:#888;font-size:12px;text-decoration:none;transition:color 0.2s;letter-spacing:0.05em}
+.navbar .nav-links a:hover{color:#c9a96e}
+
+/* Hero */
+.hero{padding:140px 32px 80px;text-align:center;background:linear-gradient(180deg,#141414 0%,#0a0a0a 100%);border-bottom:1px solid #222;position:relative;overflow:hidden}
+.hero .hero-logo{width:140px;height:140px;border-radius:20px;margin-bottom:32px}
+.hero .tagline{font-size:12px;text-transform:uppercase;letter-spacing:0.3em;color:#c9a96e;margin-bottom:20px}
+.hero h1{font-family:"Noto Serif SC",serif;font-size:56px;font-weight:700;letter-spacing:-0.03em;color:#f5f0e8;margin-bottom:16px}
+.hero .hero-sub{font-size:18px;color:#888;font-weight:300;margin-bottom:32px}
+.hero .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:8px;background:#141414;border:1px solid #c9a96e44}
+.hero .hero-badge img{width:20px;height:20px;border-radius:4px}
+.hero .hero-badge span{font-size:13px;color:#c9a96e;letter-spacing:0.05em}
+.hero .divider{width:60px;height:2px;background:#c9a96e;margin:36px auto 0}
+.hero .cta-group{margin-top:36px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.hero .cta{display:inline-block;padding:12px 32px;border-radius:8px;font-size:14px;font-weight:500;text-decoration:none;letter-spacing:0.05em;transition:all 0.3s}
+.hero .cta-primary{background:#c9a96e;color:#0a0a0a}
+.hero .cta-primary:hover{background:#d4b87e;transform:translateY(-2px)}
+.hero .cta-secondary{background:transparent;color:#c9a96e;border:1px solid #c9a96e44}
+.hero .cta-secondary:hover{border-color:#c9a96e;background:#141414}
+
+/* Watermark */
+.watermark-section{position:relative}
+.watermark-section::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:400px;height:400px;background:url('../assets/logo.png') center/contain no-repeat;opacity:0.03;pointer-events:none;z-index:0}
+.watermark-section > *{position:relative;z-index:1}
+
+/* Container */
+.container{max-width:860px;margin:0 auto;padding:0 40px 100px}
+
+/* Section */
+.section{padding:64px 0;border-bottom:1px solid #1a1a1a}
+.section:last-child{border-bottom:none}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:36px}
+.section-header img{width:28px;height:28px;border-radius:6px;flex-shrink:0}
+.section-header h2{font-family:"Noto Serif SC",serif;font-size:28px;font-weight:600;color:#f5f0e8;letter-spacing:-0.02em}
+
+/* Cards */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#141414;border:1px solid #1a1a1a;border-radius:12px;padding:28px;position:relative;transition:all 0.3s}
+.card:hover{border-color:#c9a96e33;background:#161616}
+.card-logo{position:absolute;top:12px;right:12px;width:16px;height:16px;border-radius:4px;opacity:0.4}
+.card h3{font-family:"Noto Serif SC",serif;font-size:17px;font-weight:600;color:#f5f0e8;margin-bottom:8px}
+.card p{font-size:13px;color:#999;line-height:1.6}
+.card .card-num{font-family:"Noto Serif SC",serif;font-size:32px;font-weight:700;color:#c9a96e;margin-bottom:12px;opacity:0.6}
+
+/* Step cards */
+.step-card{background:#141414;border:1px solid #1a1a1a;border-radius:12px;padding:28px;margin-bottom:16px;display:flex;gap:20px;position:relative;transition:all 0.3s}
+.step-card:hover{border-color:#c9a96e33}
+.step-card .step-logo{position:absolute;top:12px;right:12px;width:16px;height:16px;border-radius:4px;opacity:0.3}
+.step-card .step-num{font-family:"Noto Serif SC",serif;font-size:24px;font-weight:700;color:#c9a96e;flex-shrink:0;width:40px}
+.step-card .step-body h4{font-size:15px;font-weight:600;color:#f5f0e8;margin-bottom:6px}
+.step-card .step-body p{font-size:13px;color:#999;line-height:1.6}
+.step-card .step-body code{display:block;background:#0a0a0a;border:1px solid #1a1a1a;border-radius:6px;padding:12px 16px;font-family:"SF Mono","Fira Code",monospace;font-size:12px;color:#c9a96e;margin-top:10px;overflow-x:auto;white-space:pre}
+
+/* Table */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:12px 16px;background:#141414;color:#c9a96e;font-weight:600;border-bottom:1px solid #222;font-size:12px;letter-spacing:0.05em}
+td{padding:12px 16px;border-bottom:1px solid #1a1a1a;color:#999}
+td:first-child{color:#e8e6e3;font-weight:500}
+
+/* FAQ */
+.faq-item{padding:20px 0;border-bottom:1px solid #1a1a1a}
+.faq-item:last-child{border-bottom:none}
+.faq-item h4{font-size:14px;font-weight:600;color:#f5f0e8;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.faq-item h4::before{content:"Q";font-family:"Noto Serif SC",serif;color:#c9a96e;font-size:16px;font-weight:700}
+.faq-item p{font-size:13px;color:#999;padding-left:22px}
+.faq-item p::before{content:"A ";color:#555;font-weight:600}
+
+/* Changelog */
+.changelog-item{padding:16px 0;border-bottom:1px solid #1a1a1a;display:flex;gap:16px}
+.changelog-item:last-child{border-bottom:none}
+.changelog-item .cl-version{font-family:"Noto Serif SC",serif;font-size:16px;font-weight:600;color:#c9a96e;flex-shrink:0;width:100px}
+.changelog-item .cl-body{font-size:13px;color:#999}
+.changelog-item .cl-body strong{color:#e8e6e3;font-weight:500}
+
+/* Flow diagram */
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:center;padding:20px 0}
+.flow-step{background:#141414;border:1px solid #222;border-radius:8px;padding:14px 20px;text-align:center;font-size:13px;color:#e8e6e3;position:relative}
+.flow-step .flow-icon{width:20px;height:20px;border-radius:4px;margin:0 auto 8px;display:block}
+.flow-arrow{color:#c9a96e;font-size:18px;font-weight:300}
+
+/* Back to top */
+.back-top{position:fixed;bottom:32px;right:32px;width:48px;height:48px;border-radius:12px;background:#141414;border:1px solid #222;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:all 0.3s;z-index:99;overflow:hidden}
+.back-top.visible{opacity:1}
+.back-top:hover{border-color:#c9a96e;background:#161616}
+.back-top img{width:28px;height:28px;border-radius:6px}
+
+/* Footer */
+.footer{text-align:center;padding:80px 32px 40px;border-top:1px solid #222;background:linear-gradient(180deg,#0a0a0a 0%,#141414 100%)}
+.footer .footer-logo{width:100px;height:100px;border-radius:16px;margin-bottom:24px}
+.footer .footer-brand{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:600;color:#f5f0e8;margin-bottom:8px}
+.footer .footer-copy{font-size:12px;color:#555;letter-spacing:0.05em}
+.footer .footer-note{font-size:11px;color:#333;margin-top:8px}
+
+/* Print cover */
+@media print{
+  .navbar,.back-top,.hero .cta-group{display:none}
+  .hero{padding:200px 32px 120px;page-break-after:always}
+  .hero .hero-logo{width:200px;height:200px}
+  body{background:#fff;color:#000}
+  .section,.card,.step-card{background:#fff !important;border-color:#ccc !important}
+  th{background:#f5f5f5}
+}
+</style>
+</head>
+<body>
+
+<!-- Logo #1: Favicon (in head) -->
+<!-- Logo #2: Fixed Navbar -->
+<nav class="navbar">
+  <img src="../assets/logo.png" alt="灵町">
+  <span class="nav-brand">灵町 · IP访谈策划师</span>
+  <div class="nav-links">
+    <a href="#intro">简介</a>
+    <a href="#features">功能</a>
+    <a href="#install">安装</a>
+    <a href="#tutorial">教程</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <!-- Logo #3: Hero large logo -->
+  <img class="hero-logo" src="../assets/logo.png" alt="灵町">
+  <div class="tagline">Enterprise IP Interview Strategist</div>
+  <h1>灵町IP访谈策划师</h1>
+  <p class="hero-sub">企业个人IP访谈提纲智能生成系统</p>
+  <!-- Logo #4: Hero badge -->
+  <div class="hero-badge">
+    <img src="../assets/logo.png" alt="灵町">
+    <span>灵町出品 · v1.0.0</span>
+  </div>
+  <div class="divider"></div>
+  <div class="cta-group">
+    <a class="cta cta-primary" href="#install">立即安装</a>
+    <a class="cta cta-secondary" href="#tutorial">查看教程</a>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- 简介 -->
+  <section class="section watermark-section" id="intro">
+    <!-- Logo #5: Watermark (in CSS ::before) -->
+    <div class="section-header">
+      <img src="../assets/logo.png" alt="灵町">
+      <!-- Logo #6: Section header logo -->
+      <h2>产品简介</h2>
+    </div>
+    <p style="font-size:15px;color:#999;margin-bottom:24px;line-height:1.8">灵町IP访谈策划师是一款专精于「企业个人IP访谈」的智能体。输入嘉宾基本信息，即可自动生成以人为核心、软带企业的完整访谈提纲。核心理念：<strong style="color:#c9a96e">让观众记住这个人，顺带记住这家企业。</strong></p>
+    <div class="card-grid">
+      <div class="card">
+        <img class="card-logo" src="../assets/logo.png" alt="灵町">
+        <!-- Logo #7: Card corner -->
+        <h3>解决什么问题</h3>
+        <p>企业高管有故事、有干货，但没人帮他们把访谈做成观众爱看的内容。传统Q&A太干，企业宣传片太假。这个智能体解决的就是"怎么把高管访谈做得既好看又带企业信息"。</p>
+      </div>
+      <div class="card">
+        <img class="card-logo" src="../assets/logo.png" alt="灵町">
+        <h3>适合谁用</h3>
+        <p>为创始人/企业老板做IP访谈的内容团队、MCN机构、企业新媒体运营、需要批量产出高管访谈内容的品牌团队。</p>
+      </div>
+      <div class="card">
+        <img class="card-logo" src="../assets/logo.png" alt="灵町">
+        <h3>核心能力</h3>
+        <p>嘉宾背景深度分析（9维度）+ 反差标签提炼（8方向）+ 五要素提纲生成（定位→成长→专业→情绪→经验）+ 软问硬带企业信息 + 合规自检。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能 -->
+  <section class="section" id="features">
+    <div class="section-header">
+      <img src="../assets/logo.png" alt="灵町">
+      <h2>能做什么</h2>
+    </div>
+    <div class="flow">
+      <div class="flow-step">
+        <img class="flow-icon" src="../assets/logo.png" alt="灵町">
+        <!-- Logo #8: Flow icon -->
+        输入嘉宾信息<br><small style="color:#888">姓名/职位/公司</small>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <img class="flow-icon" src="../assets/logo.png" alt="灵町">
+        联网搜索补充<br><small style="color:#888">自动背景调研</small>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <img class="flow-icon" src="../assets/logo.png" alt="灵町">
+        深度分析<br><small style="color:#888">9维度+反差标签</small>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <img class="flow-icon" src="../assets/logo.png" alt="灵町">
+        生成提纲<br><small style="color:#888">五要素17-25题</small>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">
+        <img class="flow-icon" src="../assets/logo.png" alt="灵町">
+        合规自检<br><small style="color:#888">红线检查+提醒</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- 安装 -->
+  <section class="section" id="install">
+    <div class="section-header">
+      <img src="../assets/logo.png" alt="灵町">
+      <h2>安装指南</h2>
+    </div>
+    <div class="step-card">
+      <img class="step-logo" src="../assets/logo.png" alt="灵町">
+      <!-- Logo #9: Step card corner -->
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <h4>方式一：作为 Skill（技能包）安装</h4>
+        <p>适合希望把访谈方法论固化为可复用技能的场景。</p>
+        <code>cp -r 灵町IP访谈策划师_v1.0.0 ~/.workbuddy/skills/enterprise-ip-interview/</code>
+        <p style="margin-top:8px">重启 WorkBuddy 或刷新技能列表，在对话框输入「生成访谈提纲」即可触发。</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <img class="step-logo" src="../assets/logo.png" alt="灵町">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <h4>方式二：作为专家（Expert）安装</h4>
+        <p>适合希望以"专家角色"身份使用的场景。</p>
+        <p>1. 打开 WorkBuddy → 专家 → 我的专家 → 创建<br>2. 将 <code style="display:inline;background:none;border:none;padding:0;color:#c9a96e">expert/plugin.json</code> 中的信息填入<br>3. 将 systemPrompt 内容粘贴到系统提示词区域<br>4. 保存后即可通过专家中心一键召唤</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <img class="step-logo" src="../assets/logo.png" alt="灵町">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <h4>方式三：企业后台分发</h4>
+        <p>适合企业团队批量部署。</p>
+        <p>将 SKILL.md + manifest.yaml + references/ 打包上传到 WorkBuddy 企业管理后台，配置分类和下发策略，团队成员即可在客户端直接使用。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 教程 -->
+  <section class="section" id="tutorial">
+    <div class="section-header">
+      <img src="../assets/logo.png" alt="灵町">
+      <h2>使用教程</h2>
+    </div>
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <h4>选择访谈风格</h4>
+        <p>触发技能后，系统会展示两种风格供选择：</p>
+        <p><strong style="color:#c9a96e">A. 原味犀利</strong>：强势追问、直球提问、敢于挑战。适合短视频、强传播。<br><strong style="color:#c9a96e">B. 温和深度</strong>：共情引导、好奇追问、深度挖掘。适合品牌内容、嘉宾偏内敛。</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <h4>提供嘉宾信息</h4>
+        <p>逐项或一次性提供：姓名、职位、公司、管辖范围（管什么业务/管多少人）、专业标签。如果信息不足，系统会主动联网搜索补充。</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <h4>获取完整提纲</h4>
+        <p>系统自动生成包含以下结构的完整提纲：</p>
+        <p>嘉宾信息卡 → 开场钩子 → 定位线（2-3题）→ 成长线（5-6题）→ 专业线（5-7题）→ 情绪线（3-4题）→ 经验线（2-3题）→ 收尾升华 → 传播要素提取</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">04</div>
+      <div class="step-body">
+        <h4>发送给嘉宾确认</h4>
+        <p>提纲末尾会自动提醒：建议将提纲发送给嘉宾确认，避免触及公司敏感话题。系统会标注需要注意的敏感方向。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 文件说明 -->
+  <section class="section">
+    <div class="section-header">
+      <img src="../assets/logo.png" alt="灵町">
+      <h2>文件说明</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>文件/目录</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td>SKILL.md</td><td>WorkBuddy 技能定义（核心系统提示词）</td></tr>
+          <tr><td>manifest.yaml</td><td>技能元数据（名称/版本/触发词）</td></tr>
+          <tr><td>expert/plugin.json</td><td>WorkBuddy 专家定义（可直接导入）</td></tr>
+          <tr><td>references/方法论手册.md</td><td>完整方法论（软问硬带/提问技巧/分析框架）</td></tr>
+          <tr><td>references/提纲模板.md</td><td>标准化提纲输出模板</td></tr>
+          <tr><td>docs/使用说明书.html</td><td>本文件（暗色杂志风使用说明书）</td></tr>
+          <tr><td>docs/快速开始.md</td><td>5 分钟上手指南</td></tr>
+          <tr><td>访谈内容处理总结.md</td><td>完整工作流总结（从接单到交付）</td></tr>
+          <tr><td>assets/logo.png</td><td>灵町品牌 logo</td></tr>
+          <tr><td>CHANGELOG.md</td><td>版本更新日志</td></tr>
+          <tr><td>LICENSE.md</td><td>使用许可声明</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="section-header">
+      <img src="../assets/logo.png" alt="灵町">
+      <h2>常见问题</h2>
+    </div>
+    <div class="faq-item">
+      <h4>只有嘉宾名字怎么办？</h4>
+      <p>系统会自动联网搜索补充嘉宾背景和公司信息，再生成提纲。搜索不到的会如实说明并请用户补充。</p>
+    </div>
+    <div class="faq-item">
+      <h4>想换一种风格？</h4>
+      <p>直接说"换成温和深度风格"，系统会基于相同嘉宾信息重新生成，不需要重新输入信息。</p>
+    </div>
+    <div class="faq-item">
+      <h4>需要调整某部分？</h4>
+      <p>直接说明调整需求（如"专业线再多加两题"），系统只修改指定部分，不重写全文。</p>
+    </div>
+    <div class="faq-item">
+      <h4>生成的提纲合规吗？</h4>
+      <p>每份提纲生成后都经过合规自检（4项检查），不碰未公开数据、不评价他人、不涉及法律纠纷。但涉及嘉宾/企业敏感信息仍需人工审核。</p>
+    </div>
+    <div class="faq-item">
+      <h4>适合什么类型的嘉宾？</h4>
+      <p>企业二把手——总经理、部门负责人、高管等。支持四种类型：经营型、专业型、管理型、新锐型。</p>
+    </div>
+    <div class="faq-item">
+      <h4>一份提纲多少道题？</h4>
+      <p>总计17-25题，按五要素分配：定位线2-3题、成长线5-6题、专业线5-7题、情绪线3-4题、经验线2-3题。</p>
+    </div>
+  </section>
+
+  <!-- 更新日志 -->
+  <section class="section">
+    <div class="section-header">
+      <img src="../assets/logo.png" alt="灵町">
+      <h2>更新日志</h2>
+    </div>
+    <div class="changelog-item">
+      <div class="cl-version">v1.0.0</div>
+      <div class="cl-body">
+        <strong>2026-08-06</strong><br>
+        品牌化包装：灵町 logo、统一视觉风格；暗色杂志风 HTML 使用说明书；快速开始指南；LICENSE 版权声明；SKILL.md 增加 YAML frontmatter；manifest.yaml 补充 brand/license 字段
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <!-- Logo #10: Footer large logo -->
+  <img class="footer-logo" src="../assets/logo.png" alt="灵町">
+  <div class="footer-brand">灵町</div>
+  <div class="footer-copy">© 2026 灵町. 保留所有权利。</div>
+  <div class="footer-note">本智能体生成的访谈提纲仅供参考，涉及嘉宾/企业敏感信息需人工审核。</div>
+</footer>
+
+<!-- Back to top (Logo as button) -->
+<!-- Logo #11: Back-to-top button -->
+<div class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <img src="../assets/logo.png" alt="返回顶部">
+</div>
+
+<script>
+window.addEventListener('scroll',function(){
+  var bt=document.getElementById('backTop');
+  if(window.scrollY>400){bt.classList.add('visible')}
+  else{bt.classList.remove('visible')}
+});
+</script>
+</body>
+</html>

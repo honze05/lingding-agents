@@ -1,0 +1,12 @@
+# 构建产物（Release 打包输出，不纳入版本库）
+dist/
+
+# Python
+__pycache__/
+*.pyc
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

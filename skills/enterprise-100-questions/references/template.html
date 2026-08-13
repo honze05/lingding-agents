@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ENTERPRISE_NAME}} · IP视频选题库</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:"Noto Sans SC",-apple-system,"PingFang SC",sans-serif;
+  background:#0a0a0a;
+  color:#e8e6e3;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Header */
+.hero{
+  padding:100px 32px 80px;
+  text-align:center;
+  background:linear-gradient(180deg, #141414 0%, #0a0a0a 100%);
+  border-bottom:1px solid #222;
+}
+.hero .tagline{
+  font-size:12px;text-transform:uppercase;letter-spacing:0.3em;
+  color:#c9a96e;margin-bottom:24px;
+}
+.hero h1{
+  font-family:"Noto Serif SC",serif;
+  font-size:56px;font-weight:700;letter-spacing:-0.03em;
+  color:#f5f0e8;margin-bottom:12px;
+}
+.hero .sub{
+  font-size:18px;color:#888;font-weight:300;
+}
+.hero .divider{
+  width:60px;height:2px;background:#c9a96e;margin:32px auto 0;
+}
+
+.container{max-width:960px;margin:0 auto;padding:0 40px 100px;}
+
+/* Stats strip */
+.stats-strip{
+  display:flex;flex-wrap:wrap;gap:6px;padding:48px 0 36px;
+  border-bottom:1px solid #1a1a1a;margin-bottom:48px;
+}
+.st-tag{
+  padding:6px 14px;border-radius:6px;font-size:12px;
+  background:#141414;color:#999;border:1px solid #222;
+  letter-spacing:0.02em;
+}
+.st-tag em{font-style:normal;color:#c9a96e;font-weight:600;margin-left:4px;}
+
+/* TOC */
+.toc{padding-bottom:48px;}
+.toc-label{font-size:11px;text-transform:uppercase;letter-spacing:0.15em;color:#555;margin-right:16px;}
+.toc a{
+  display:inline-block;padding:4px 0;color:#999;text-decoration:none;
+  font-size:13px;margin-right:20px;transition:color 0.2s;
+}
+.toc a:hover{color:#c9a96e;}
+.toc sup{font-size:10px;color:#555;margin-left:2px;}
+
+/* Category */
+.category{margin-bottom:64px;}
+.cat-header{
+  display:flex;align-items:baseline;gap:12px;margin-bottom:32px;
+  padding-bottom:16px;border-bottom:1px solid #1a1a1a;
+}
+.cat-title{
+  font-family:"Noto Serif SC",serif;font-size:28px;font-weight:600;
+  color:#f5f0e8;letter-spacing:-0.02em;
+}
+.cat-count{font-size:13px;color:#555;}
+
+/* Card */
+.card{
+  display:flex;gap:24px;padding:28px 0;
+  border-bottom:1px solid #141414;transition:background 0.2s;
+}
+.card:hover{background:#0d0d0d;margin:0 -40px;padding:28px 40px;border-radius:4px;}
+.card-left{
+  flex-shrink:0;width:80px;display:flex;
+  flex-direction:column;align-items:flex-start;gap:8px;padding-top:2px;
+}
+.card-num{
+  font-family:"Noto Serif SC",serif;font-size:32px;font-weight:600;
+  color:#222;line-height:1;
+}
+.card-ip{
+  font-size:10px;padding:3px 8px;border-radius:4px;
+  letter-spacing:0.08em;text-transform:uppercase;
+}
+.card-ip.founder{background:rgba(201,169,110,0.12);color:#c9a96e;border:1px solid rgba(201,169,110,0.2);}
+.card-ip.sales{background:rgba(100,140,200,0.1);color:#7ba4d9;border:1px solid rgba(100,140,200,0.15);}
+
+.card-right{flex:1;min-width:0;}
+.card-title{
+  font-family:"Noto Serif SC",serif;font-size:20px;font-weight:600;
+  color:#e8e6e3;line-height:1.4;margin-bottom:10px;letter-spacing:-0.01em;
+}
+.card-meta{display:flex;gap:10px;margin-bottom:12px;}
+.meta-chip{
+  font-size:11px;padding:2px 10px;border-radius:4px;
+  background:#1a1a1a;color:#777;letter-spacing:0.03em;
+}
+.meta-aud{font-size:12px;color:#555;padding-top:2px;}
+.card-hook{
+  font-family:"Noto Serif SC",serif;font-size:15px;color:#999;
+  line-height:1.6;margin:0 0 12px;padding-left:16px;
+  border-left:2px solid #1a1a1a;font-style:italic;
+}
+.card-source{display:flex;align-items:center;gap:8px;font-size:12px;}
+.src-dot{width:6px;height:6px;border-radius:50%;background:#333;flex-shrink:0;}
+.src-platform{color:#666;}
+.src-link{color:#555;text-decoration:none;transition:color 0.2s;}
+.src-link:hover{color:#c9a96e;}
+
+/* Copy button */
+.card-actions{display:flex;justify-content:flex-end;margin-top:12px;}
+.card-copy-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 14px;border-radius:6px;
+  font-size:12px;color:#666;background:transparent;
+  border:1px solid #222;cursor:pointer;
+  font-family:"Noto Sans SC",sans-serif;
+  transition:all 0.2s;
+}
+.card-copy-btn:hover{color:#c9a96e;border-color:#c9a96e;}
+.card-copy-btn.copied{color:#5a9e6f;border-color:#2a4a32;pointer-events:none;}
+
+/* Toast */
+.copy-toast{
+  position:fixed;bottom:32px;left:50%;transform:translateX(-50%);
+  padding:10px 24px;border-radius:8px;
+  background:#1a2a1a;color:#5a9e6f;border:1px solid #2a4a32;
+  font-size:13px;z-index:999;opacity:0;transition:opacity 0.3s;
+}
+.copy-toast.show{opacity:1;}
+
+/* Footer */
+.footer{
+  text-align:center;padding:48px 32px;border-top:1px solid #1a1a1a;
+  color:#444;font-size:12px;letter-spacing:0.05em;
+}
+
+@media(max-width:700px){
+  .hero h1{font-size:32px;}
+  .container{padding:0 20px 60px;}
+  .card{flex-direction:column;gap:12px;}
+  .card-left{flex-direction:row;width:auto;align-items:center;gap:12px;}
+  .card:hover{margin:0 -20px;padding:24px 20px;}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <p class="tagline">IP Video Content Strategy</p>
+  <h1>{{ENTERPRISE_NAME}}</h1>
+  <p class="sub">{{TOTAL_COUNT}} 条IP短视频选题 &middot; {{GEN_DATE}}</p>
+  <div class="divider"></div>
+</div>
+
+<div class="container">
+
+  <div class="stats-strip">
+    {{STAT_TAGS}}
+  </div>
+
+  <div class="toc">
+    <span class="toc-label">快速跳转</span>
+    {{TOC_LINKS}}
+  </div>
+
+  {{TOPIC_CARDS}}
+
+</div>
+
+<div class="footer">
+  <p>{{ENTERPRISE_NAME}} &middot; 灵町100问选题助手 &middot; IP短视频选题库</p>
+</div>
+
+<div class="copy-toast" id="copyToast"></div>
+
+<script>
+function copyPrompt(btn){
+  var prompt = btn.getAttribute('data-prompt');
+  navigator.clipboard.writeText(prompt).then(function(){
+    btn.classList.add('copied');
+    btn.textContent = '✓ 已复制';
+    var toast = document.getElementById('copyToast');
+    toast.textContent = '已复制到剪贴板，粘贴到 WorkBuddy 对话框即可生成文案';
+    toast.classList.add('show');
+    setTimeout(function(){toast.classList.remove('show')},2000);
+  });
+}
+</script>
+
+</body>
+</html>
